@@ -19,11 +19,11 @@
     }
 
     :root {
-      --accent: #2563eb;
-      --accent-light: #eff6ff;
-      --dark: #111827;
-      --mid: #374151;
-      --muted: #6b7280;
+      --accent: #00319d;
+      --accent-light: #e8eeff;
+      --dark: #000000;
+      --mid: #000000;
+      --muted: #000000;
       --light: #f3f4f6;
       --border: #e5e7eb;
       --white: #ffffff;
@@ -50,7 +50,8 @@
     }
 
     .cv-header {
-      background: #1e3a5f;
+      background: #ffffff;
+      border-bottom: 3px solid var(--accent);
       padding: 7mm 8mm 6mm 8mm;
       display: flex;
       flex-direction: row;
@@ -67,7 +68,7 @@
       font-family: 'Montserrat', sans-serif;
       font-size: 26pt;
       font-weight: 600;
-      color: var(--white);
+      color: #000000;
       letter-spacing: -0.5px;
       line-height: 1;
       margin-bottom: 1.5mm;
@@ -77,16 +78,16 @@
       font-family: 'Source Sans 3', sans-serif;
       font-size: 9pt;
       font-weight: 600;
-      color: #bfdbfe;
+      color: var(--accent);
       letter-spacing: 2.5px;
       text-transform: uppercase;
       margin-bottom: 3.5mm;
     }
 
     .cv-summary {
-      font-size: 7.5pt;
+      font-size: 8pt;
       font-weight: 400;
-      color: #cbd5e1;
+      color: #000000;
       line-height: 1.6;
       max-width: 118mm;
     }
@@ -103,9 +104,9 @@
       width: 42mm;
       height: 42mm;
       border-radius: 50%;
-      background: #374151;
-      border: 3px solid #ffffff;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      background: #e5e7eb;
+      border: 3px solid var(--accent);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -138,7 +139,7 @@
     }
 
     .contact-item i {
-      font-size: 7pt;
+      font-size: 8pt;
       opacity: 0.85;
     }
 
@@ -159,7 +160,7 @@
     }
 
     .s-section {
-      margin-bottom: 5mm;
+      margin-bottom: 3.7mm;
     }
 
     .s-title {
@@ -184,7 +185,7 @@
     .skill-label {
       display: flex;
       justify-content: space-between;
-      font-size: 7pt;
+      font-size: 8pt;
       font-weight: 500;
       color: var(--mid);
       margin-bottom: 1mm;
@@ -233,9 +234,9 @@
     }
 
     .s-list li {
-      font-size: 7pt;
+      font-size: 8pt;
       font-weight: 400;
-      color: var(--mid);
+      color: #000000;
       line-height: 1.4;
       padding-left: 3.5mm;
       position: relative;
@@ -260,7 +261,7 @@
     }
 
     .lang-name {
-      font-size: 7pt;
+      font-size: 8pt;
       font-weight: 500;
       color: var(--mid);
     }
@@ -276,7 +277,7 @@
     }
 
     .cert-name {
-      font-size: 7pt;
+      font-size: 8pt;
       font-weight: 600;
       color: var(--dark);
       line-height: 1.3;
@@ -301,7 +302,7 @@
 
     .m-title {
       font-family: 'Source Sans 3', sans-serif;
-      font-size: 7pt;
+      font-size: 8pt;
       font-weight: 700;
       color: var(--dark);
       text-transform: uppercase;
@@ -357,7 +358,7 @@
     }
 
     .job-company i {
-      font-size: 7pt;
+      font-size: 8pt;
     }
 
     .bullet-list {
@@ -368,7 +369,7 @@
     }
 
     .bullet-list li {
-      font-size: 7pt;
+      font-size: 8pt;
       font-weight: 400;
       color: var(--mid);
       line-height: 1.5;
@@ -462,7 +463,7 @@
     }
 
     .ref-detail {
-      font-size: 7pt;
+      font-size: 8pt;
       color: var(--mid);
       line-height: 1.5;
     }
@@ -569,12 +570,6 @@
               <div class="skill-fill" style="width:70%"></div>
             </div>
           </div>
-          <div class="skill-item">
-            <div class="skill-label"><span>Python / Flask</span><span class="skill-level">Intermediate</span></div>
-            <div class="skill-bar">
-              <div class="skill-fill" style="width:65%"></div>
-            </div>
-          </div>
         </div>
 
         <div class="s-section">
@@ -652,15 +647,12 @@
             </div>
             <div class="job-company"><i class="fa-solid fa-building"></i> CodeWare Ltd, Dhaka</div>
             <ul class="bullet-list">
-              <li>Delivered <strong>3 live client projects</strong> — CW Skills (IT training platform), Bangladesh
-                Medical University, and Crystal Valet (Ireland) — using Next.js, TypeScript, Tailwind, Laravel/Livewire,
-                and WordPress.</li>
-              <li>Built and maintained <strong>15+ production React/Next.js components</strong> for the iDesk360 SaaS
-                product, reducing page load time by 30%.</li>
-              <li>Architected a bilingual (English/Bengali) admin panel in <strong>Laravel/Livewire</strong> with Flux
-                UI, Alpine.js, and Jodit rich text editor.</li>
-              <li>Collaborated with UI/UX designers to translate Figma prototypes into <strong>pixel-perfect, responsive
-                  interfaces</strong> across all screen sizes.</li>
+              <li>Delivered <strong>many live client projects</strong> using Next.js, TypeScript, Tailwind,
+                Laravel/Livewire, and WordPress.</li>
+              <li>Built <strong>15+ React/Next.js components</strong> for iDesk360 SaaS, reducing page load time by 30%.
+              </li>
+              <li>Architected a <strong>bilingual admin panel</strong> in Laravel/Livewire with Flux UI and Alpine.js.
+              </li>
             </ul>
           </div>
 
@@ -673,13 +665,11 @@
             </div>
             <div class="job-company"><i class="fa-solid fa-building"></i> Mamurjor IT, Dhaka</div>
             <ul class="bullet-list">
-              <li>Developed and maintained <strong>20+ client websites</strong> using HTML5, CSS3, JavaScript,
-                Bootstrap, and WordPress, achieving 98% client satisfaction.</li>
-              <li>Integrated third-party APIs (payment gateways, maps, social auth) across multiple projects,
-                <strong>reducing development time by 25%.</strong>
-              </li>
-              <li>Optimised website performance achieving <strong>Google Lighthouse scores of 90+</strong> across core
-                metrics for key client projects.</li>
+              <li>Developed <strong>20+ client websites</strong> using HTML5, CSS3, JavaScript, Bootstrap, and
+                WordPress.</li>
+              <li>Integrated payment gateways, maps &amp; social auth APIs, <strong>reducing development time by
+                  25%.</strong></li>
+              <li>Achieved <strong>Google Lighthouse scores of 90+</strong> across core metrics for key projects.</li>
             </ul>
           </div>
 
