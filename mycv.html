@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nipun Mitra – Frontend Developer CV</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Source+Sans+3:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --accent: #2563eb;
+      --accent-light: #eff6ff;
+      --dark: #111827;
+      --mid: #374151;
+      --muted: #6b7280;
+      --light: #f3f4f6;
+      --border: #e5e7eb;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: #d1d5db;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .cv-header {
+      background: #1e3a5f;
+      padding: 7mm 8mm 6mm 8mm;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6mm;
+    }
+
+    .header-left {
+      flex: 1;
+    }
+
+    .cv-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 26pt;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: -0.5px;
+      line-height: 1;
+      margin-bottom: 1.5mm;
+    }
+
+    .cv-title {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 9pt;
+      font-weight: 600;
+      color: #bfdbfe;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 3.5mm;
+    }
+
+    .cv-summary {
+      font-size: 7.5pt;
+      font-weight: 400;
+      color: #cbd5e1;
+      line-height: 1.6;
+      max-width: 118mm;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2mm;
+      flex-shrink: 0;
+    }
+
+    .photo-circle {
+      width: 42mm;
+      height: 42mm;
+      border-radius: 50%;
+      background: #374151;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-circle i {
+      font-size: 20pt;
+      color: #6b7280;
+    }
+
+    .contact-strip {
+      background: var(--accent);
+      padding: 2.5mm 8mm;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1mm 6mm;
+    }
+
+    .contact-strip a,
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+      font-size: 6.5pt;
+      font-weight: 500;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .contact-item i {
+      font-size: 7pt;
+      opacity: 0.85;
+    }
+
+    .body-wrapper {
+      display: flex;
+      flex-direction: row;
+      flex: 1;
+    }
+
+    .sidebar {
+      width: 65mm;
+      background: var(--light);
+      padding: 6mm 5.5mm 8mm 6mm;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .s-section {
+      margin-bottom: 5mm;
+    }
+
+    .s-title {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 6.5pt;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 3mm;
+      padding-bottom: 1.5mm;
+      border-bottom: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+    }
+
+    .skill-item {
+      margin-bottom: 2.5mm;
+    }
+
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 7pt;
+      font-weight: 500;
+      color: var(--mid);
+      margin-bottom: 1mm;
+    }
+
+    .skill-level {
+      font-size: 6pt;
+      color: var(--muted);
+    }
+
+    .skill-bar {
+      height: 4px;
+      background: #d1d5db;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5mm;
+    }
+
+    .tag {
+      font-size: 6pt;
+      font-weight: 600;
+      color: var(--mid);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1px 3px;
+      letter-spacing: 0.2px;
+    }
+
+    .s-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5mm;
+    }
+
+    .s-list li {
+      font-size: 7pt;
+      font-weight: 400;
+      color: var(--mid);
+      line-height: 1.4;
+      padding-left: 3.5mm;
+      position: relative;
+    }
+
+    .s-list li::before {
+      content: '';
+      width: 3.5px;
+      height: 3.5px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: absolute;
+      left: 0;
+      top: 4px;
+    }
+
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5mm;
+    }
+
+    .lang-name {
+      font-size: 7pt;
+      font-weight: 500;
+      color: var(--mid);
+    }
+
+    .lang-level {
+      font-size: 6pt;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .cert-item {
+      margin-bottom: 2.5mm;
+    }
+
+    .cert-name {
+      font-size: 7pt;
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.3;
+    }
+
+    .cert-org {
+      font-size: 6.5pt;
+      color: var(--muted);
+      margin-top: 0.3mm;
+    }
+
+    .main {
+      flex: 1;
+      padding: 6mm 7mm 8mm 6mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .m-section {
+      margin-bottom: 5mm;
+    }
+
+    .m-title {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 7pt;
+      font-weight: 700;
+      color: var(--dark);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 3.5mm;
+      padding-bottom: 1.5mm;
+      border-bottom: 1.5px solid var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+    }
+
+    .m-title i {
+      font-size: 8pt;
+      color: var(--accent);
+    }
+
+    .job-entry {
+      margin-bottom: 4mm;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5mm;
+    }
+
+    .job-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    .job-date {
+      font-size: 6.5pt;
+      font-weight: 500;
+      color: var(--muted);
+      font-style: italic;
+      white-space: nowrap;
+      margin-left: 3mm;
+    }
+
+    .job-company {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 2mm;
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+    }
+
+    .job-company i {
+      font-size: 7pt;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1mm;
+    }
+
+    .bullet-list li {
+      font-size: 7pt;
+      font-weight: 400;
+      color: var(--mid);
+      line-height: 1.5;
+      padding-left: 4mm;
+      position: relative;
+    }
+
+    .bullet-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 6pt;
+      top: 1px;
+    }
+
+    .bullet-list li strong {
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .edu-entry {
+      margin-bottom: 2.5mm;
+    }
+
+    .edu-degree {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.3mm;
+    }
+
+    .edu-inst {
+      font-size: 7.5pt;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 0.3mm;
+      display: flex;
+      align-items: center;
+      gap: 1.5mm;
+    }
+
+    .edu-meta {
+      font-size: 6.5pt;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .project-entry {
+      margin-bottom: 3.5mm;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1mm;
+    }
+
+    .project-title {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.3;
+    }
+
+    .project-stack {
+      display: flex;
+      gap: 1mm;
+      flex-wrap: wrap;
+      margin-left: 3mm;
+      flex-shrink: 0;
+    }
+
+    .stack-tag {
+      font-size: 5.5pt;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      border-radius: 2px;
+      padding: 1px 2.5px;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+
+    .ref-name {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5mm;
+    }
+
+    .ref-detail {
+      font-size: 7pt;
+      color: var(--mid);
+      line-height: 1.5;
+    }
+
+    .job-divider {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 2.5mm 0;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .page {
+        box-shadow: none;
+        width: 210mm;
+        min-height: 297mm;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="cv-header">
+      <div class="header-left">
+        <div class="cv-name">Nipun Mitra</div>
+        <div class="cv-title">Frontend Developer</div>
+        <div class="cv-summary">
+          Detail-oriented Frontend Developer with 3+ years of experience building responsive, performant web
+          applications using React, Next.js, and TypeScript. Skilled in translating complex UI/UX designs into clean,
+          maintainable code. Passionate about AI-integrated interfaces, component architecture, and pixel-perfect
+          execution.
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="photo-circle">
+          <img src="nipun.jpg" alt="Nipun Mitra" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT STRIP -->
+    <div class="contact-strip">
+      <span class="contact-item"><i class="fa-solid fa-phone"></i> +88 01761227436</span>
+      <span class="contact-item"><i class="fa-solid fa-envelope"></i> nipunmitra03@email.com</span>
+      <span class="contact-item"><i class="fa-brands fa-github"></i> https://github.com/nipunmitra36</span>
+      <span class="contact-item"><i class="fa-brands fa-linkedin"></i> linkedin.com/in/nipunmitra</span>
+      <span class="contact-item"><i class="fa-solid fa-location-dot"></i> Dhaka, Bangladesh</span>
+    </div>
+
+    <!-- BODY -->
+    <div class="body-wrapper">
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+
+        <div class="s-section">
+          <div class="s-title"><i class="fa-solid fa-code"></i> Technical Skills</div>
+
+          <div class="skill-item">
+            <div class="skill-label"><span>React / Next.js</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:92%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>TypeScript</span><span class="skill-level">Advanced</span></div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:85%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Tailwind CSS</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:90%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>HTML5 / CSS3</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:95%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>JavaScript (ES6+)</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:90%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Laravel / Livewire</span><span class="skill-level">Intermediate</span></div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:70%"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Python / Flask</span><span class="skill-level">Intermediate</span></div>
+            <div class="skill-bar">
+              <div class="skill-fill" style="width:65%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s-section">
+          <div class="s-title"><i class="fa-solid fa-screwdriver-wrench"></i> Tools &amp; Tech</div>
+          <div class="tag-wrap">
+            <span class="tag">Git / GitHub</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Vite</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">REST API</span>
+            <span class="tag">Ollama</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Postman</span>
+            <span class="tag">Alpine.js</span>
+            <span class="tag">shadcn/ui</span>
+            <span class="tag">Flux UI</span>
+          </div>
+        </div>
+
+        <div class="s-section">
+          <div class="s-title"><i class="fa-solid fa-star"></i> Core Competencies</div>
+          <ul class="s-list">
+            <li>Responsive &amp; Mobile-First UI</li>
+            <li>Component Architecture</li>
+            <li>Performance Optimization</li>
+            <li>UI/UX Implementation</li>
+            <li>AI-Integrated Applications</li>
+            <li>Cross-Browser Compatibility</li>
+            <li>Clean Code &amp; Code Review</li>
+            <li>Agile / Scrum Methodology</li>
+          </ul>
+        </div>
+
+        <div class="s-section">
+          <div class="s-title"><i class="fa-solid fa-language"></i> Languages</div>
+          <div class="lang-item"><span class="lang-name">Bengali</span><span class="lang-level">Native</span></div>
+          <div class="lang-item"><span class="lang-name">English</span><span class="lang-level">Professional</span>
+          </div>
+        </div>
+
+        <div class="s-section">
+          <div class="s-title"><i class="fa-solid fa-certificate"></i> Certifications</div>
+          <div class="cert-item">
+            <div class="cert-name">Web Development with PHP &amp; Laravel</div>
+            <div class="cert-org">Interactive Cares · interactivecares.com</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-name">Frontend Development</div>
+            <div class="cert-org">Mamurjor IT · mamurjor.com</div>
+          </div>
+        </div>
+
+        <div class="s-section">
+          <div class="s-title"><i class="fa-solid fa-user-tie"></i> Reference</div>
+          <div class="cert-item">
+            <div class="cert-name">Md Mahabubul Aziz Sumon</div>
+            <div class="cert-org">CEO, CodeWare Limited, Dhaka</div>
+          </div>
+        </div>
+
+      </div><!-- /sidebar -->
+
+      <!-- MAIN -->
+      <div class="main">
+
+        <!-- Work Experience -->
+        <div class="m-section">
+          <div class="m-title"><i class="fa-solid fa-briefcase"></i> Work Experience</div>
+
+          <div class="job-entry">
+            <div class="job-header">
+              <div class="job-title">Frontend Developer</div>
+              <div class="job-date">Jan 2026 – Present</div>
+            </div>
+            <div class="job-company"><i class="fa-solid fa-building"></i> CodeWare Ltd, Dhaka</div>
+            <ul class="bullet-list">
+              <li>Delivered <strong>3 live client projects</strong> — CW Skills (IT training platform), Bangladesh
+                Medical University, and Crystal Valet (Ireland) — using Next.js, TypeScript, Tailwind, Laravel/Livewire,
+                and WordPress.</li>
+              <li>Built and maintained <strong>15+ production React/Next.js components</strong> for the iDesk360 SaaS
+                product, reducing page load time by 30%.</li>
+              <li>Architected a bilingual (English/Bengali) admin panel in <strong>Laravel/Livewire</strong> with Flux
+                UI, Alpine.js, and Jodit rich text editor.</li>
+              <li>Collaborated with UI/UX designers to translate Figma prototypes into <strong>pixel-perfect, responsive
+                  interfaces</strong> across all screen sizes.</li>
+            </ul>
+          </div>
+
+          <hr class="job-divider">
+
+          <div class="job-entry">
+            <div class="job-header">
+              <div class="job-title">Frontend Developer</div>
+              <div class="job-date">Jun 2021 – Dec 2022</div>
+            </div>
+            <div class="job-company"><i class="fa-solid fa-building"></i> Mamurjor IT, Dhaka</div>
+            <ul class="bullet-list">
+              <li>Developed and maintained <strong>20+ client websites</strong> using HTML5, CSS3, JavaScript,
+                Bootstrap, and WordPress, achieving 98% client satisfaction.</li>
+              <li>Integrated third-party APIs (payment gateways, maps, social auth) across multiple projects,
+                <strong>reducing development time by 25%.</strong>
+              </li>
+              <li>Optimised website performance achieving <strong>Google Lighthouse scores of 90+</strong> across core
+                metrics for key client projects.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Key Projects -->
+        <div class="m-section">
+          <div class="m-title"><i class="fa-solid fa-diagram-project"></i> Key Projects</div>
+
+          <div class="project-entry">
+            <div class="project-header">
+              <div class="project-title">CW Skills – IT Training Platform</div>
+              <div class="project-stack">
+                <span class="stack-tag">Next.js</span>
+                <span class="stack-tag">TypeScript</span>
+                <span class="stack-tag">Tailwind</span>
+                <span class="stack-tag">Redux</span>
+              </div>
+            </div>
+            <ul class="bullet-list">
+              <li>Built a professional IT training portal (<strong>cwskills.com</strong>) with course catalogue,
+                enrolment flows, and user dashboards using Next.js and Redux.</li>
+            </ul>
+          </div>
+
+          <div class="project-entry">
+            <div class="project-header">
+              <div class="project-title">Bangladesh Medical University – Official Website</div>
+              <div class="project-stack">
+                <span class="stack-tag">Laravel</span>
+                <span class="stack-tag">Livewire</span>
+                <span class="stack-tag">Tailwind</span>
+                <span class="stack-tag">JavaScript</span>
+              </div>
+            </div>
+            <ul class="bullet-list">
+              <li>Developed the institutional website (<strong>bmu.ac.bd</strong>) for Bangladesh's premier postgraduate
+                medical university with dynamic content via Laravel/Livewire.</li>
+            </ul>
+          </div>
+
+          <div class="project-entry">
+            <div class="project-header">
+              <div class="project-title">Crystal Valet – Car Valeting Ireland</div>
+              <div class="project-stack">
+                <span class="stack-tag">Next.js</span>
+                <span class="stack-tag">TypeScript</span>
+                <span class="stack-tag">Tailwind</span>
+                <span class="stack-tag">Redux</span>
+              </div>
+            </div>
+            <ul class="bullet-list">
+              <li>Delivered a conversion-focused marketing &amp; booking site (<strong>crystalvalet.ie</strong>) for an
+                Irish car valeting business with high Lighthouse performance scores.</li>
+            </ul>
+          </div>
+
+          <div class="project-entry">
+            <div class="project-header">
+              <div class="project-title">Sony Rangs – Electronics E-Commerce</div>
+              <div class="project-stack">
+                <span class="stack-tag">WordPress</span>
+                <span class="stack-tag">PHP</span>
+                <span class="stack-tag">WooCommerce</span>
+              </div>
+            </div>
+            <ul class="bullet-list">
+              <li>Built a full-featured electronics product store (<strong>sonyrangs.com</strong>) with product
+                catalogue, category filters, and checkout flow using WordPress and PHP.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Education -->
+        <div class="m-section">
+          <div class="m-title"><i class="fa-solid fa-graduation-cap"></i> Education</div>
+
+          <div class="edu-entry">
+            <div class="edu-degree">B.Sc. in Computer Science &amp; Engineering</div>
+            <div class="edu-inst"><i class="fa-solid fa-university"></i> Northern University Bangladesh, Dhaka</div>
+            <div class="edu-meta">2023 – 2026 &nbsp;|&nbsp; CGPA: 3.00 / 4.00</div>
+          </div>
+
+          <div class="edu-entry">
+            <div class="edu-degree">Diploma in Computer Technology</div>
+            <div class="edu-inst"><i class="fa-solid fa-school"></i> Magura Polytechnic Institute, Magura</div>
+            <div class="edu-meta">2016 – 2018 &nbsp;|&nbsp; GPA: 3.88 / 4.00</div>
+          </div>
+
+        </div>
+
+      </div><!-- /main -->
+
+    </div><!-- /body-wrapper -->
+
+  </div><!-- /page -->
+</body>
+
+</html>
